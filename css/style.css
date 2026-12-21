@@ -1,7 +1,16 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 nav {
@@ -27,7 +36,7 @@ nav ul {
     display: flex;
     gap: 24px;
     justify-content: center;
-
+    flex-wrap: wrap;
 }
 
 nav li {
@@ -41,7 +50,7 @@ nav li a {
     font-size: 16px;
     padding: 8px 12px;
     border-radius: 6px;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 nav li a:hover {
@@ -49,58 +58,60 @@ nav li a:hover {
     background-color: #334155;
 }
 
-
-
 .landing {
     color: white;
     text-align: center;
     background-color: #2e3e59;
     min-height: 90vh;
+    padding: 40px 20px;
     display: flex;
     flex-direction: column;
-
-    /* justify-content: center; */
-
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
 }
 
 .landing h1 {
     font-size: 48px;
+    margin: 0;
 }
 
 .landing p {
     font-size: 20px;
+    margin: 0;
 }
 
 .profile-img {
-    width: 15%;
+    width: 200px;
+    height: 200px;
     border-radius: 50%;
     object-fit: cover;
     display: block;
-    margin: 5% auto;  
+    margin: 0 auto 12px;
     border: 5px dashed #3b82f6;
     box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
 }
 
 .container {
-    max-width: 90%;
+    width: 100%;
+    max-width: 1100px;
     margin: auto;
+    padding: 0 20px;
 }
-
-
-
-
 
 #about {
     min-height: 100vh;
     display: flex;
-
+    align-items: center;
+    padding: 60px 0;
 }
 
 .about-content {
-    max-width: 100%;
+    width: 100%;
     margin: auto;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 30px;
     text-align: left;
 }
@@ -143,7 +154,6 @@ nav li a:hover {
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 15px;
-    box-sizing: border-box;
 }
 
 #contact button {
@@ -161,15 +171,9 @@ nav li a:hover {
     background-color: #1d4ed8;
 }
 
-
-
-
 .body-contact-done {
     background-color: #0f172a;
     color: white;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
 }
 
 .contact-done {
@@ -183,7 +187,6 @@ nav li a:hover {
     font-size: 16px;
     gap: 12px;
     padding: 20px;
-    font-size: 16px;
 }
 
 .contact-done a {
@@ -192,26 +195,64 @@ nav li a:hover {
     border: 2px solid #b3bbcc;
     border-radius: 6px;
     padding: 8px 12px;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 .contact-done a:hover {
     background-color: #0055ff;
     color: white;
-    transition: 0.9s;
 }
-
-
 
 footer {
     background-color: #1e293b;
     color: white;
     text-align: center;
-    padding: 16px 0;
-    position: relative;
-    bottom: 0;
+    padding: 16px 20px;
     width: 100%;
 }
 
+/* ====== Responsive: الشاشات الصغيرة (موبايل وتابلت) ====== */
+@media (max-width: 768px) {
+    nav {
+        padding: 12px 16px;
+        flex-direction: column;
+        gap: 10px;
+    }
 
+    nav ul {
+        gap: 12px;
+    }
 
+    nav li a {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
 
+    .landing h1 {
+        font-size: 32px;
+    }
+
+    .landing p {
+        font-size: 16px;
+    }
+
+    .profile-img {
+        width: 160px;
+        height: 160px;
+    }
+
+    #about {
+        min-height: auto;
+        padding: 50px 0;
+    }
+
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-img {
+        width: 100%;
+        max-width: 400px;
+    }
+}
